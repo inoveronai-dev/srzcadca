@@ -1,0 +1,210 @@
+/* Timeline (ms): logo 0–700 · ring 150–1250 · texts 550–1250 · hold · exit 1750–2600 */
+
+.splash {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: calc(100svh + 120px);
+  z-index: 1000;
+  background: var(--deep);
+  color: var(--white);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  cursor: pointer;
+  will-change: transform;
+  animation: exit 900ms cubic-bezier(0.7, 0, 0.2, 1) 1700ms forwards;
+}
+
+.splash[data-seen="true"] {
+  display: none;
+}
+
+.splash[data-skip="true"] {
+  animation: exit 600ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.splash[data-skip="true"] .inner {
+  animation: innerOut 300ms ease forwards;
+}
+
+/* soft light in the centre, like morning light over water */
+.splash::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 120px 0;
+  background: radial-gradient(55% 45% at 50% 46%, rgba(49, 165, 153, 0.22), rgba(15, 54, 52, 0) 70%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  animation: innerOut 420ms ease 1600ms forwards;
+}
+
+.mark {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  width: 136px;
+  height: 136px;
+  opacity: 0;
+  transform: scale(0.9);
+  animation: logoIn 750ms cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring circle {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-dasharray: 604;
+  stroke-dashoffset: 604;
+  opacity: 0.85;
+  animation: ringDraw 1100ms cubic-bezier(0.65, 0, 0.35, 1) 150ms forwards;
+}
+
+.org,
+.name,
+.since {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: textIn 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.org {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+  animation-delay: 550ms;
+}
+
+.name {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(44px, 7vw, 64px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  animation-delay: 680ms;
+}
+
+.since {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--mint);
+  animation-delay: 820ms;
+}
+
+.rule {
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* curved bottom edge – the same arc as the hero's bottom edge */
+.wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+  display: block;
+}
+
+.wave path {
+  fill: var(--deep);
+}
+
+@keyframes logoIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ringDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes textIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes innerOut {
+  to {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+@keyframes exit {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .mark {
+    width: 136px;
+    height: 136px;
+    margin-bottom: 22px;
+  }
+
+  .logo {
+    width: 110px;
+    height: 110px;
+  }
+
+  .org {
+    font-size: 12px;
+    letter-spacing: 0.24em;
+  }
+}

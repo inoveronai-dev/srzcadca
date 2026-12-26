@@ -8,11 +8,13 @@ import { Hero } from "@/components/home/Hero";
 import { NewsSection } from "@/components/home/NewsSection";
 import { PermitsSection } from "@/components/home/PermitsSection";
 import { QuickTiles } from "@/components/home/QuickTiles";
+import { Splash } from "@/components/home/Splash";
 import { WatersSection } from "@/components/home/WatersSection";
 
 export default function HomePage() {
   return (
     <>
+      <Splash />
       <Hero />
       <QuickTiles />
       <NewsSection />
