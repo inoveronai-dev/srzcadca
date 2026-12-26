@@ -59,16 +59,36 @@
 }
 
 .title {
-  margin: 20px 0 0;
-  max-width: 16ch;
-  font-size: clamp(44px, 6vw, 88px);
-  line-height: 0.98;
+  margin: 18px 0 0;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(58px, 8.4vw, 132px);
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-transform: none;
   text-wrap: balance;
-  text-shadow: 0 2px 28px rgba(8, 30, 29, 0.35);
+  padding-inline: 0.15em;
+  text-shadow: 0 4px 36px rgba(8, 30, 29, 0.45);
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  color: var(--mint);
+}
+
+.ornament i {
+  display: block;
+  width: 56px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
 }
 
 .text {
-  margin: 24px 0 0;
+  margin: 22px 0 0;
   max-width: 38em;
   font-size: 20px;
   line-height: 1.55;

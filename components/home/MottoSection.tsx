@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import styles from "./MottoSection.module.css";
 
 /**
- * Full-width photo band of VN Milošová with a short motto.
+ * Full-width photo band with the club motto (photo: VN Milošová).
  * The photo drifts slower than the page while scrolling (parallax) and the
  * text fades up when the band comes into view. Both are off for
  * prefers-reduced-motion.
@@ -77,16 +77,25 @@ export function MottoSection() {
       </div>
 
       <div ref={textRef} className={`container ${styles.inner}`}>
-        <p className={`eyebrow ${styles.eyebrow}`}>VN Milošová · Čadca</p>
+        <p className={`eyebrow ${styles.eyebrow}`}>SRZ MO Čadca · od roku 1945</p>
         <h2 id="motto-title" className={styles.title}>
-          Voda, ktorá nás spája od&nbsp;roku&nbsp;1945.
+          Voda, ktorá nás spája
         </h2>
+        <span className={styles.ornament} aria-hidden="true">
+          <i />
+          <svg viewBox="0 0 40 16" width="40" height="16">
+            <path d="M2 8c6-6 14-6 22 0-8 6-16 6-22 0Z" fill="currentColor" />
+            <path d="M24 8l12-6v12Z" fill="currentColor" />
+          </svg>
+          <i />
+        </span>
         <p className={styles.text}>
-          Staráme sa o&nbsp;Milošovú a&nbsp;kysucké revíry tak, aby tu ryby aj
-          rybári mali svoje miesto aj pre ďalšie generácie.
+          Už viac ako 80 rokov sa staráme o&nbsp;kysucké revíry, vodu
+          a&nbsp;ryby v&nbsp;nich, aby tu svoje miesto mali aj ďalšie generácie
+          rybárov.
         </p>
-        <Link href="/reviry/vn-milosova" className={`btn btn--white ${styles.link}`}>
-          Spoznajte VN Milošová
+        <Link href="/reviry" className={`btn btn--white ${styles.link}`}>
+          Spoznajte naše revíry
         </Link>
       </div>
     </section>
