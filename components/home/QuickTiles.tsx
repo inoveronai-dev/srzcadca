@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { quickTiles } from "@/content/site";
+import { quickTiles, site } from "@/content/site";
 import {
   IconNews,
   IconPermits,
@@ -18,7 +18,8 @@ const icons = {
 
 export function QuickTiles() {
   return (
-    <section className={styles.section} aria-label="Rýchle odkazy">
+    <section id="obsah" className={styles.section} aria-label="Rýchle odkazy">
+      <p className={`container ${styles.lead}`}>{sk(site.hero.text)}</p>
       <div className={`container ${styles.grid}`}>
         {quickTiles.map((tile) => {
           const Icon = icons[tile.icon];

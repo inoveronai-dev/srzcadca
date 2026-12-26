@@ -1,14 +1,17 @@
+/* Full-screen video hero: only the name of the club. On wide screens the
+   text sits on the left over the reeds and fog, the angler stays free on the
+   right; on phones it sits low and centred over a darker bottom. */
 .hero {
   position: relative;
   isolation: isolate;
   background: var(--deep);
   color: var(--white);
-  min-height: clamp(620px, calc(100svh - 130px), 900px);
+  min-height: max(560px, calc(100svh - 132px));
   display: flex;
   align-items: center;
-  padding-bottom: 166px;
-  padding-top: 120px;
+  justify-content: center;
   overflow: hidden;
+  text-align: left;
 }
 
 .media {
@@ -28,7 +31,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 60%;
+  object-position: 60% 50%;
   opacity: 0;
   transition: opacity 900ms ease;
 }
@@ -41,86 +44,125 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 90% at 50% 40%, rgba(15, 54, 52, 0) 55%, rgba(8, 30, 29, 0.38) 100%),
+    linear-gradient(
+      90deg,
+      rgba(8, 30, 29, 0.72) 0%,
+      rgba(8, 30, 29, 0.48) 30%,
+      rgba(8, 30, 29, 0.12) 52%,
+      rgba(8, 30, 29, 0) 66%
+    ),
     linear-gradient(
       180deg,
-      rgba(8, 30, 29, 0.32) 0%,
-      rgba(15, 54, 52, 0.12) 28%,
-      rgba(15, 54, 52, 0.38) 62%,
-      rgba(15, 54, 52, 0.62) 100%
+      rgba(8, 30, 29, 0.3) 0%,
+      rgba(15, 54, 52, 0) 30%,
+      rgba(15, 54, 52, 0.05) 70%,
+      rgba(15, 54, 52, 0.4) 100%
     );
-}
-
-.sideGradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(15, 54, 52, 0.55) 0%,
-    rgba(15, 54, 52, 0.25) 45%,
-    rgba(15, 54, 52, 0) 70%
-  );
-  pointer-events: none;
 }
 
 .content {
   position: relative;
   z-index: 1;
-  max-width: min(100%, calc(var(--container) + var(--pad-x) * 2));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: 96px 150px;
 }
 
 .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 14px;
-  letter-spacing: 0.22em;
-  margin: 0 0 22px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  letter-spacing: 0.34em;
+  text-shadow: 0 1px 12px rgba(8, 30, 29, 0.35);
 }
 
-.eyebrowRule {
+.title {
+  margin: 18px 0 0;
+  font-size: clamp(60px, 8.6vw, 136px);
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  text-shadow: 0 2px 30px rgba(8, 30, 29, 0.35);
+}
+
+.since {
+  margin: 22px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mint);
+  text-shadow: 0 1px 12px rgba(8, 30, 29, 0.45);
+}
+
+.rule {
   display: inline-block;
   width: 44px;
   height: 1px;
   background: currentColor;
-  opacity: 0.75;
-  flex: none;
+  opacity: 0.8;
 }
 
-.title {
-  font-size: clamp(44px, 5.4vw, 80px);
-  line-height: 0.95;
-  letter-spacing: 0.012em;
-  margin: 0 0 24px;
-  max-width: none;
-  text-shadow: 0 2px 24px rgba(8, 30, 29, 0.25);
+.since .rule:last-child {
+  display: none;
 }
 
-.line {
-  display: inline;
-}
-
-.text {
-  max-width: 34em;
-  margin: 0;
-  font-size: 19px;
-  color: rgba(255, 255, 255, 0.9);
-  text-wrap: pretty;
-}
-
-.caption {
+.scroll {
   position: absolute;
-  right: max(var(--pad-x), calc((100vw - var(--container)) / 2));
-  bottom: 140px;
+  left: 50%;
+  bottom: 96px;
   z-index: 1;
-  margin: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.scroll:hover {
+  color: var(--white);
+}
+
+.scrollText {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.22em;
+  font-size: 12px;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
+}
+
+.scrollLine {
+  position: relative;
+  width: 1px;
+  height: 44px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.scrollLine::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -50%;
+  width: 1px;
+  height: 50%;
+  background: var(--white);
+  animation: scrollHint 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes scrollHint {
+  to {
+    top: 100%;
+  }
 }
 
 .hills {
@@ -134,48 +176,69 @@
   display: block;
 }
 
-@media (min-width: 900px) {
-  .line {
-    display: block;
-  }
-}
-
 @media (max-width: 899px) {
   .hero {
-    min-height: auto;
-    padding-bottom: 124px;
-    padding-top: 72px;
     align-items: flex-end;
+    text-align: center;
+  }
+
+  .video {
+    object-position: 62% 50%;
+  }
+
+  .gradient {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 30, 29, 0.25) 0%,
+      rgba(8, 30, 29, 0) 35%,
+      rgba(8, 30, 29, 0.55) 70%,
+      rgba(8, 30, 29, 0.78) 100%
+    );
   }
 
   .content {
-    padding-bottom: 0.5rem;
+    align-items: center;
+    padding-block: 72px 190px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.24em;
+  }
+
+  .title {
+    white-space: normal;
+  }
+
+  .since {
+    font-size: 13px;
+    letter-spacing: 0.24em;
+  }
+
+  .rule {
+    width: 28px;
+  }
+
+  .since .rule:last-child {
+    display: inline-block;
+  }
+
+  .scroll {
+    bottom: 64px;
   }
 
   .hills {
     height: 48px;
-  }
-
-  .caption {
-    display: none;
-  }
-
-  .eyebrow {
-    letter-spacing: 0.14em;
-    gap: 10px;
-  }
-
-  .eyebrowRule {
-    width: 28px;
-  }
-
-  .video {
-    object-position: 38% 60%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .video {
     display: none;
+  }
+
+  .scrollLine::after {
+    animation: none;
+    top: 25%;
   }
 }
