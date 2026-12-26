@@ -3,7 +3,7 @@
   isolation: isolate;
   background: var(--deep);
   color: var(--white);
-  min-height: min(80vh, 760px);
+  min-height: clamp(620px, calc(100svh - 130px), 900px);
   display: flex;
   align-items: center;
   padding-bottom: 166px;
@@ -22,15 +22,33 @@
   object-position: center;
 }
 
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.video[data-playing="true"] {
+  opacity: 1;
+}
+
 .gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(15, 54, 52, 0.2) 0%,
-    rgba(15, 54, 52, 0.42) 55%,
-    rgba(15, 54, 52, 0.55) 100%
-  );
+  background:
+    radial-gradient(120% 90% at 50% 40%, rgba(15, 54, 52, 0) 55%, rgba(8, 30, 29, 0.38) 100%),
+    linear-gradient(
+      180deg,
+      rgba(8, 30, 29, 0.32) 0%,
+      rgba(15, 54, 52, 0.12) 28%,
+      rgba(15, 54, 52, 0.38) 62%,
+      rgba(15, 54, 52, 0.62) 100%
+    );
 }
 
 .sideGradient {
@@ -52,18 +70,31 @@
 }
 
 .eyebrow {
-  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(255, 255, 255, 0.88);
   font-size: 14px;
-  letter-spacing: 0.16em;
-  margin: 0 0 20px;
+  letter-spacing: 0.22em;
+  margin: 0 0 22px;
+}
+
+.eyebrowRule {
+  display: inline-block;
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.75;
+  flex: none;
 }
 
 .title {
   font-size: clamp(44px, 5.4vw, 80px);
   line-height: 0.95;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.012em;
   margin: 0 0 24px;
   max-width: none;
+  text-shadow: 0 2px 24px rgba(8, 30, 29, 0.25);
 }
 
 .line {
@@ -76,6 +107,20 @@
   font-size: 19px;
   color: rgba(255, 255, 255, 0.9);
   text-wrap: pretty;
+}
+
+.caption {
+  position: absolute;
+  right: max(var(--pad-x), calc((100vw - var(--container)) / 2));
+  bottom: 140px;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .hills {
@@ -109,5 +154,28 @@
 
   .hills {
     height: 48px;
+  }
+
+  .caption {
+    display: none;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.14em;
+    gap: 10px;
+  }
+
+  .eyebrowRule {
+    width: 28px;
+  }
+
+  .video {
+    object-position: 38% 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video {
+    display: none;
   }
 }

@@ -91,9 +91,60 @@ export const site = {
   hero: {
     image: "/images/hero-milosova.jpg",
     imageAlt: "Vodná nádrž Milošová",
+    video: "/video/hero-milosova.mp4",
+    poster: "/video/hero-milosova-poster.jpg",
+    caption: "VN Milošová · Čadca",
     eyebrow: "Miestna organizácia Čadca · od roku 1945",
     title: "Staráme sa o kysucké vody",
     text: "Spravujeme vodnú nádrž Milošová, rybníky Svrčinovec a Čierne, Kysucu a pstruhové aj lipňové revíry. Ryby chováme vo vlastnej liahni a deti učíme rybárčiť.",
+  },
+  milosova: {
+    eyebrow: "Naša vodná nádrž",
+    title: "VN Milošová",
+    text: "Vodná nádrž Milošová bola uvedená do prevádzky v roku 1987 a jej vlastníkom je naša organizácia. Po oprave a odstránení sedimentov v rokoch 2013\u00A0–\u00A02014 bola nanovo zarybnená a dodnes slúži športovému rybárstvu.",
+    fish: "Kapor rybničný, zubáč veľkoústy, pstruh dúhový a potočný, sivoň americký, amur biely, lieň sliznatý a ďalšie druhy.",
+    meta: "Revír č. 3-3440-1-1 · kaprový revír",
+    wardenName: "Milan Krkoška ml.",
+    wardenPhone: "0907 633 033",
+    stats: [
+      { value: "1987", label: "uvedenie do prevádzky" },
+      { value: "35 000 m²", label: "plocha nádrže" },
+      { value: "128 396 m³", label: "celkový objem" },
+      { value: "10,4 m", label: "výška hrádze" },
+    ],
+    images: [
+      {
+        src: "/uploads/2026/02/MVIMG_20250522_124408-2048x1536.jpg",
+        alt: "Hladina VN Milošová s okolitými kopcami",
+        width: 2000,
+        height: 1500,
+      },
+      {
+        src: "/images/reviry/vn-milosova.jpg",
+        alt: "Jarné ráno pri VN Milošová",
+        width: 800,
+        height: 600,
+      },
+      {
+        src: "/uploads/2026/02/IMG_20250524_102942-2048x1542.jpg",
+        alt: "Rybári na pretekoch pri VN Milošová",
+        width: 2000,
+        height: 1506,
+      },
+    ],
+  },
+  esrz: {
+    eyebrow: "Digitalizácia SRZ",
+    title: "Rybárstvo v 21. storočí",
+    text: "Prechádzame na digitálny systém. Menej papierovačiek, viac času na rybách. Aplikácia eSRZ je sprístupnená pre všetkých členov našej organizácie.",
+    steps: [
+      "Prihláste sa mobilným číslom, ktoré ste uviedli v žiadosti o pridelenie ID.",
+      "Dôkladne si skontrolujte svoje osobné údaje.",
+      "Doplňte si e-mail pre budúcu komunikáciu.",
+    ],
+    appUrl: "https://esrz.sk/authentication",
+    infoUrl: "https://srzrada.sk/esrz-info/",
+    helpText: "Nedarí sa vám prihlásiť pre zle zadané číslo? Napíšte nám na",
   },
   hatchery: {
     image: {

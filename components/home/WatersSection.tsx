@@ -25,7 +25,7 @@ export function WatersSection() {
 
   return (
     <section
-      className={`section section--paper section--continue ${styles.section}`}
+      className={`section section--paper ${styles.section}`}
       aria-labelledby="waters-title"
     >
       <div className="container">

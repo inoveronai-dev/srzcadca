@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { site } from "@/content/site";
 import { sk } from "@/lib/sk";
+import { HeroVideo } from "./HeroVideo";
 import styles from "./Hero.module.css";
 
 const NBSP = "\u00A0";
@@ -23,14 +24,22 @@ export function Hero() {
           sizes="100vw"
           className={styles.image}
         />
+        <HeroVideo
+          src={site.hero.video}
+          poster={site.hero.poster}
+          className={styles.video}
+        />
         <div className={styles.gradient} aria-hidden="true" />
         <div className={styles.sideGradient} aria-hidden="true" />
       </div>
 
       <div className={`container ${styles.content}`}>
-        <p className={`eyebrow ${styles.eyebrow}`}>{sk(site.hero.eyebrow)}</p>
+        <p className={`eyebrow ${styles.eyebrow}`}>
+          <span className={styles.eyebrowRule} aria-hidden="true" />
+          {sk(site.hero.eyebrow)}
+        </p>
         <h1 id="hero-title" className={styles.title}>
-          <span className={styles.line}>{sk("Staráme sa")}</span>
+          <span className={styles.line}>{sk("Staráme sa")}</span>{" "}
           <span className={styles.line}>
             {["o", "kysucké", "vody"].map((w, i) => (
               <span key={w}>
@@ -42,6 +51,8 @@ export function Hero() {
         </h1>
         <p className={styles.text}>{preventLastOrphan(site.hero.text)}</p>
       </div>
+
+      <p className={styles.caption}>{sk(site.hero.caption)}</p>
 
       <svg
         className={styles.hills}

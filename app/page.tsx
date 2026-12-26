@@ -1,7 +1,9 @@
 import { ClubRacesSection } from "@/components/home/ClubRacesSection";
 import { ContactSection } from "@/components/home/ContactSection";
+import { DigitalSection } from "@/components/home/DigitalSection";
 import { EventsSection } from "@/components/home/EventsSection";
 import { HatcherySection } from "@/components/home/HatcherySection";
+import { MilosovaSection } from "@/components/home/MilosovaSection";
 import { Hero } from "@/components/home/Hero";
 import { NewsSection } from "@/components/home/NewsSection";
 import { PermitsSection } from "@/components/home/PermitsSection";
@@ -15,6 +17,8 @@ export default function HomePage() {
       <QuickTiles />
       <NewsSection />
       <EventsSection />
+      <MilosovaSection />
+      <DigitalSection />
       <WatersSection />
       <PermitsSection />
       <HatcherySection />
