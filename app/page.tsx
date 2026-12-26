@@ -4,6 +4,7 @@ import { DigitalSection } from "@/components/home/DigitalSection";
 import { EventsSection } from "@/components/home/EventsSection";
 import { HatcherySection } from "@/components/home/HatcherySection";
 import { MilosovaSection } from "@/components/home/MilosovaSection";
+import { MottoSection } from "@/components/home/MottoSection";
 import { Hero } from "@/components/home/Hero";
 import { NewsSection } from "@/components/home/NewsSection";
 import { PermitsSection } from "@/components/home/PermitsSection";
@@ -25,6 +26,7 @@ export default function HomePage() {
       <PermitsSection />
       <HatcherySection />
       <ClubRacesSection />
+      <MottoSection />
       <ContactSection />
     </>
   );

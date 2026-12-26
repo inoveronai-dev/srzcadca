@@ -6,9 +6,11 @@
   isolation: isolate;
   background: var(--deep);
   color: var(--white);
-  min-height: max(560px, calc(100svh - 132px));
+  /* slides under the transparent header, so the video fills the screen */
+  margin-top: calc(-1 * var(--header-h, 92px));
+  min-height: max(620px, 100svh);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   overflow: hidden;
   text-align: left;
@@ -53,10 +55,11 @@
     ),
     linear-gradient(
       180deg,
-      rgba(8, 30, 29, 0.3) 0%,
-      rgba(15, 54, 52, 0) 30%,
-      rgba(15, 54, 52, 0.05) 70%,
-      rgba(15, 54, 52, 0.4) 100%
+      rgba(8, 30, 29, 0.55) 0%,
+      rgba(8, 30, 29, 0.18) 16%,
+      rgba(15, 54, 52, 0) 34%,
+      rgba(15, 54, 52, 0.08) 66%,
+      rgba(15, 54, 52, 0.5) 100%
     );
 }
 
@@ -66,7 +69,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-block: 96px 150px;
+  padding-block: calc(var(--header-h, 92px) + 64px) 190px;
 }
 
 .eyebrow {
@@ -79,7 +82,7 @@
 
 .title {
   margin: 18px 0 0;
-  font-size: clamp(60px, 8.6vw, 136px);
+  font-size: clamp(60px, 9.4vw, 156px);
   line-height: 0.92;
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -189,8 +192,8 @@
   .gradient {
     background: linear-gradient(
       180deg,
-      rgba(8, 30, 29, 0.25) 0%,
-      rgba(8, 30, 29, 0) 35%,
+      rgba(8, 30, 29, 0.5) 0%,
+      rgba(8, 30, 29, 0) 30%,
       rgba(8, 30, 29, 0.55) 70%,
       rgba(8, 30, 29, 0.78) 100%
     );
@@ -198,7 +201,7 @@
 
   .content {
     align-items: center;
-    padding-block: 72px 190px;
+    padding-block: calc(var(--header-h, 80px) + 40px) 190px;
   }
 
   .eyebrow {

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
 import { mainNav, site, toTelHref } from "@/content/site";
 import styles from "./Header.module.css";
 
@@ -10,14 +11,38 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [fishermenOpen, setFishermenOpen] = useState(false);
+  const [atTop, setAtTop] = useState(true);
   const menuId = useId();
+  const headerRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      setAtTop(window.scrollY < 40);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // The home hero slides under the header; it needs the header's real height.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || !isHome) return;
+    const set = () => {
+      if (window.scrollY < 12) {
+        document.documentElement.style.setProperty("--header-h", `${el.offsetHeight}px`);
+      }
+    };
+    set();
+    window.addEventListener("resize", set);
+    return () => window.removeEventListener("resize", set);
+  }, [isHome]);
+
+  // Transparent over the home video until the visitor scrolls.
+  const overlay = isHome && atTop && !open;
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -32,7 +57,10 @@ export function Header() {
   };
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+    <header
+      ref={headerRef}
+      className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${overlay ? styles.overlay : ""}`}
+    >
       <div className={`container ${styles.bar}`}>
         <Link href="/" className={styles.brand} onClick={closeMenu}>
           <Image
