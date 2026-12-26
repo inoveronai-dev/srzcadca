@@ -89,10 +89,12 @@ export const site = {
     alt: "Logo Slovenského rybárskeho zväzu – Miestna organizácia Čadca",
   },
   hero: {
-    image: "/video/hero-rybar-poster.jpg",
-    imageAlt: "Rybár nahadzuje udicu pri jazere za hmlistého rána",
-    video: "/video/hero-rybar.mp4",
-    poster: "/video/hero-rybar-poster.jpg",
+    image: "/video/hero-lodka-poster.jpg",
+    imageAlt: "Rybári na loďke na jazere v rannej hmle",
+    video: "/video/hero-lodka.mp4",
+    poster: "/video/hero-lodka-poster.jpg",
+    /** "left" = name bottom-left (angler video), "top" = name centred over the dark tree line */
+    layout: "top" as "left" | "top",
     eyebrow: "Miestna organizácia Čadca · od roku 1945",
     title: "Staráme sa o kysucké vody",
     text: "Spravujeme vodnú nádrž Milošová, rybníky Svrčinovec a Čierne, Kysucu a pstruhové aj lipňové revíry. Ryby chováme vo vlastnej liahni a deti učíme rybárčiť.",

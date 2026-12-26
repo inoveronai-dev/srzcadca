@@ -235,6 +235,33 @@
   }
 }
 
+/* Variant for the boat video: the boat crosses the lower half, so the name
+   sits centred in the upper half over the dark tree line. */
+.layoutTop {
+  align-items: flex-start;
+  text-align: center;
+}
+
+.layoutTop .content {
+  align-items: center;
+  padding-block: calc(var(--header-h, 92px) + clamp(48px, 11vh, 140px)) 0;
+}
+
+.layoutTop .since .rule:last-child {
+  display: inline-block;
+}
+
+.layoutTop .gradient {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 20, 18, 0.55) 0%,
+    rgba(8, 20, 18, 0.2) 22%,
+    rgba(8, 20, 18, 0) 45%,
+    rgba(8, 20, 18, 0.05) 75%,
+    rgba(8, 20, 18, 0.4) 100%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   .video {
     display: none;

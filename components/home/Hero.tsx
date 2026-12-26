@@ -6,7 +6,10 @@ import styles from "./Hero.module.css";
 
 export function Hero() {
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
+    <section
+      className={`${styles.hero} ${site.hero.layout === "top" ? styles.layoutTop : ""}`}
+      aria-labelledby="hero-title"
+    >
       <div className={styles.media}>
         <Image
           src={site.hero.image}
