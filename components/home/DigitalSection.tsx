@@ -1,13 +1,16 @@
 import { site } from "@/content/site";
 import { sk } from "@/lib/sk";
+import { SectionCurve } from "./SectionCurve";
 import styles from "./DigitalSection.module.css";
 
 export function DigitalSection() {
   const e = site.esrz;
 
   return (
-    <section className={styles.section} aria-labelledby="esrz-title">
+    <section className={`curved ${styles.section}`} aria-labelledby="esrz-title">
       <DigitalBackdrop />
+      <SectionCurve edge="top" color="var(--white)" />
+      <SectionCurve edge="bottom" color="var(--paper)" />
       <div className={`container ${styles.grid}`}>
         <div className={styles.copy}>
           <p className={`eyebrow ${styles.eyebrow}`}>

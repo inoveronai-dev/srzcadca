@@ -12,11 +12,14 @@ import {
   toTelHref,
 } from "@/content/site";
 import { sk } from "@/lib/sk";
+import { SectionCurve } from "./SectionCurve";
 import styles from "./PermitsSection.module.css";
 
 export function PermitsSection() {
   return (
-    <section className={`section--deep ${styles.section}`} aria-labelledby="permits-title">
+    <section className={`section--deep curved ${styles.section}`} aria-labelledby="permits-title">
+      <SectionCurve edge="top" color="var(--paper)" flip />
+      <SectionCurve edge="bottom" color="var(--paper)" flip />
       <div className={`container ${styles.grid}`}>
         <div className={styles.headingBlock}>
           <p className={`eyebrow ${styles.eyebrow}`}>{sk("Pre členov")}</p>

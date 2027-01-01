@@ -1,0 +1,21 @@
+.curve {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--curve-h);
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.top {
+  top: -1px;
+}
+
+.bottom {
+  bottom: -1px;
+}
+
+.flip {
+  transform: scaleX(-1);
+}
