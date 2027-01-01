@@ -1,7 +1,8 @@
 .section {
   background: var(--deep);
   color: var(--white);
-  padding-block: var(--section-y);
+  position: relative;
+  overflow: hidden;
 }
 
 .grid {

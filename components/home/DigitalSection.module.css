@@ -1,7 +1,6 @@
 .section {
   position: relative;
   overflow: hidden;
-  padding-block: var(--section-y);
   background: var(--teal);
   color: var(--white);
 }
@@ -166,9 +165,6 @@
 }
 
 @media (max-width: 899px) {
-  .section {
-    padding-block: 64px;
-  }
 
   .grid {
     grid-template-columns: 1fr;

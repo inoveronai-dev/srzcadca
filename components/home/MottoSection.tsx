@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { SectionCurve } from "./SectionCurve";
 import styles from "./MottoSection.module.css";
 
 /**
@@ -75,6 +76,8 @@ export function MottoSection() {
         </div>
         <i className={styles.shade} />
       </div>
+      <SectionCurve edge="top" color="var(--paper)" />
+      <SectionCurve edge="bottom" color="var(--white)" flip />
 
       <div ref={textRef} className={`container ${styles.inner}`}>
         <p className={`eyebrow ${styles.eyebrow}`}>SRZ MO Čadca · od roku 1945</p>
