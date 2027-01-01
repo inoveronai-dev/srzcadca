@@ -29,7 +29,7 @@ export function WatersSection() {
       aria-labelledby="waters-title"
     >
       <div className="container">
-        <h2 id="waters-title">{sk("Naše revíry")}</h2>
+        <h2 id="waters-title" className={styles.waterHead}>{sk("Naše revíry")}</h2>
         <p className={styles.intro}>
           {sk(
             "Na každom revíri nájdete číslo revíru, platné povolenie, ryby a telefón na hospodára.",
