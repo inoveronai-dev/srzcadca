@@ -2,9 +2,14 @@
   /* paper + continue from globals */
 }
 
+.waterHead {
+  text-align: center;
+}
+
 .intro {
-  margin: 32px 0 1.25rem;
+  margin: 24px auto 1.5rem;
   max-width: 52ch;
+  text-align: center;
   color: var(--muted);
   text-wrap: pretty;
 }
@@ -12,6 +17,7 @@
 .filters {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.55rem;
   margin-bottom: 1.5rem;
 }
