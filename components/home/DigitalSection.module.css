@@ -6,13 +6,68 @@
   color: var(--white);
 }
 
-/* soft light from the top-right corner, no pattern */
+/* soft light from the top-right corner */
 .section::before {
   content: "";
   position: absolute;
   inset: 0;
   background: radial-gradient(70% 90% at 100% 0%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 60%);
   pointer-events: none;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.backdropSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dots {
+  opacity: 0.16;
+}
+
+.contours {
+  opacity: 0.2;
+}
+
+.sonar {
+  opacity: 0.17;
+}
+
+.sonar circle {
+  stroke-width: 1.4;
+}
+
+/* one ring slowly travels outward like a sonar ping */
+.ping {
+  transform-origin: 150px 600px;
+  transform-box: view-box;
+  animation: ping 7s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ping {
+    animation: none;
+  }
 }
 
 .grid {
